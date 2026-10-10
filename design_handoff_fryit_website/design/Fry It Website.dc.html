@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/organic-f426e523-15e5-4411-aada-9949394e6f13/styles.css">
+<script src="_ds/organic-f426e523-15e5-4411-aada-9949394e6f13/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+  html, body { margin: 0; background: #000000; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--color-accent-300); }
+</style>
+</helmet>
+
+<div style="font-family:var(--font-body); color:#000000; background:#ffffff">
+
+  <header ref="{{ headerRef }}" style="position:fixed; top:0; left:0; right:0; z-index:50; height:96px; display:flex; align-items:center; gap:24px; padding:0 clamp(20px, 4vw, 56px); background-color:rgba(0,0,0,0); transition:height 450ms cubic-bezier(.2,.7,.2,1), background-color 450ms ease, box-shadow 450ms ease">
+    <a href="#top" style="display:flex; align-items:center; gap:12px; flex:none; color:#ffffff">
+      <span style="width:44px; height:44px; border-radius:999px; background:var(--color-bg); display:flex; align-items:center; justify-content:center">
+        <svg width="20" height="25" viewBox="0 0 56 70"><path d="M28 2 C 40 18, 54 28, 50 44 A 22 22 0 0 1 6 44 C 3 31, 14 28, 18 16 C 22 26, 24 28, 28 30 C 30 22, 29 12, 28 2 Z" fill="var(--color-accent-700)"></path><path d="M28 34 C 36 42, 40 46, 38 53 A 10 10 0 0 1 18 53 C 17 46, 24 42, 28 34 Z" fill="var(--color-accent-400)"></path></svg>
+      </span>
+      <span style="font-family:var(--font-heading); font-size:30px; line-height:1; white-space:nowrap">Fry It</span>
+    </a>
+    <nav style="flex:1; min-width:0; height:24px; overflow:hidden; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0 32px">
+      <a href="#menu" style="font-size:16px; font-weight:700; line-height:24px; color:#ffffff; white-space:nowrap" style-hover="color:var(--color-accent-300)">Menu</a>
+      <a href="#how" style="font-size:16px; font-weight:700; line-height:24px; color:#ffffff; white-space:nowrap" style-hover="color:var(--color-accent-300)">How to order</a>
+      <a href="#visit" style="font-size:16px; font-weight:700; line-height:24px; color:#ffffff; white-space:nowrap" style-hover="color:var(--color-accent-300)">Visit</a>
+    </nav>
+    <a href="tel:+923003646405" style="flex:none; background:var(--color-accent); color:#ffffff; font-size:15px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; padding:12px 24px; border-radius:999px; white-space:nowrap; transition:background-color 300ms ease" style-hover="background:var(--color-accent-600); color:#ffffff">Order now</a>
+  </header>
+
+  <section id="top" ref="{{ heroRef }}" style="position:relative; height:220vh; background:#000000">
+    <div style="position:sticky; top:0; height:100vh; overflow:hidden">
+      <div ref="{{ heroHeadRef }}" style="position:relative; z-index:2; padding:clamp(108px, 15vh, 140px) clamp(24px, 5vw, 72px) 0; display:flex; flex-direction:column; gap:clamp(14px, 2.4vh, 24px); color:#ffffff; will-change:transform, opacity">
+        <div style="display:flex; align-items:center; gap:18px">
+          <div ref="{{ coinRef }}" style="width:clamp(64px, 9vh, 88px); height:clamp(64px, 9vh, 88px); border-radius:999px; background:var(--color-bg); display:flex; align-items:center; justify-content:center; flex:none">
+            <svg width="46%" height="58%" viewBox="0 0 56 70" style="overflow:visible">
+              <path ref="{{ flameOutRef }}" d="M28 2 C 40 18, 54 28, 50 44 A 22 22 0 0 1 6 44 C 3 31, 14 28, 18 16 C 22 26, 24 28, 28 30 C 30 22, 29 12, 28 2 Z" fill="var(--color-accent-700)" style="transform-box:fill-box; transform-origin:50% 100%"></path>
+              <path ref="{{ flameInRef }}" d="M28 34 C 36 42, 40 46, 38 53 A 10 10 0 0 1 18 53 C 17 46, 24 42, 28 34 Z" fill="var(--color-accent-400)" style="transform-box:fill-box; transform-origin:50% 100%"></path>
+            </svg>
+          </div>
+          <span ref="{{ wordRef }}" style="font-family:var(--font-heading); font-size:clamp(40px, 6vh, 60px); line-height:1; white-space:nowrap">Fry It</span>
+        </div>
+        <h1 ref="{{ headlineRef }}" style="margin:0; font-family:var(--font-heading); font-weight:400; font-size:clamp(44px, min(8vw, 10vh), 112px); line-height:0.95; text-wrap:balance">Hot, fast,<br>handed over.</h1>
+        <div ref="{{ subRef }}" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px">
+          <span style="background:var(--color-accent); color:#ffffff; font-size:15px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; padding:8px 18px; border-radius:999px; white-space:nowrap">Takeaway &amp; Delivery</span>
+          <span style="font-size:17px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#ffffff">Burgers · Wraps · Fries · Pasta · Wings</span>
+        </div>
+      </div>
+      <div ref="{{ heroClipRef }}" style="position:absolute; inset:0; z-index:1; clip-path:inset(62vh 56px 40px 56px round 36px); background:var(--color-neutral-800); will-change:clip-path">
+        <image-slot id="web-hero" shape="rect" src="images/hero.jpg" placeholder="Hero photo: burger and fries, close up"></image-slot>
+      </div>
+    </div>
+  </section>
+
+  <section ref="{{ statsRef }}" style="background:#ffffff; padding:clamp(64px, 9vw, 120px) clamp(24px, 5vw, 72px) 0">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:32px; max-width:1200px">
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <div style="font-family:var(--font-heading); font-size:clamp(64px, 8vw, 104px); line-height:1"><span data-count="6">6</span></div>
+        <div style="font-size:15px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase">Menu categories</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <div style="font-family:var(--font-heading); font-size:clamp(64px, 8vw, 104px); line-height:1"><span data-count="17">17</span></div>
+        <div style="font-size:15px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase">Items to choose from</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <div style="font-family:var(--font-heading); font-size:clamp(64px, 8vw, 104px); line-height:1; white-space:nowrap"><span style="font-size:0.5em">Rs </span><span data-count="160">160</span></div>
+        <div style="font-size:15px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase">Starting price</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" style="background:#ffffff; padding:clamp(72px, 10vw, 140px) clamp(24px, 5vw, 72px) clamp(96px, 12vw, 160px); display:flex; flex-direction:column; gap:40px">
+    <div style="display:flex; flex-direction:column; gap:12px; max-width:640px">
+      <div style="font-size:15px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:var(--color-accent-700)">The menu</div>
+      <h2 style="margin:0; font-family:var(--font-heading); font-weight:400; font-size:clamp(40px, 5.5vw, 72px); line-height:1">Pick a category</h2>
+      <p style="margin:0; font-size:18px; line-height:1.5; color:var(--color-neutral-800)">Every item and price, ready to order on Call or WhatsApp.</p>
+    </div>
+    <div ref="{{ tilesRef }}" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:20px; max-width:1200px">
+      <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="6">
+        <div data-tile="1" style="min-width:0">
+          <div onMouseEnter="{{ t.enter }}" onMouseLeave="{{ leave }}" style="height:100%; box-sizing:border-box; border:3px solid #000000; border-radius:24px {{ t.corner }} 24px 24px; overflow:hidden; background:#ffffff; display:flex; flex-direction:column; transition:border-radius 550ms cubic-bezier(.2,.7,.2,1)">
+            <div style="position:relative; aspect-ratio:16 / 9; overflow:hidden; background:var(--color-neutral-800)">
+              <div style="position:absolute; inset:0; transform:scale({{ t.zoom }}); transition:transform 600ms cubic-bezier(.2,.7,.2,1)">
+                <image-slot id="{{ t.slot }}" shape="rect" src="{{ t.src }}" placeholder="{{ t.photo }}"></image-slot>
+              </div>
+            </div>
+            <div style="padding:20px 20px 22px; display:flex; flex-direction:column; gap:16px; flex:1">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px">
+                <div style="font-family:var(--font-heading); font-size:30px; line-height:1">{{ t.name }}</div>
+                <div style="flex:none; font-size:13px; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--color-accent-700)">{{ t.count }}</div>
+              </div>
+              <div style="display:flex; flex-direction:column">
+                <sc-for list="{{ t.items }}" as="it" hint-placeholder-count="3">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; border-top:2px solid var(--color-neutral-200, #e8e4dc)">
+                    <span style="font-size:18px; font-weight:700">{{ it.n }}</span>
+                    <span style="flex:none; background:var(--color-accent); color:#ffffff; font-size:15px; font-weight:800; padding:5px 12px; border-radius:999px; white-space:nowrap">{{ it.p }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="how" ref="{{ howRef }}" style="position:relative; height:280vh; background:#000000; color:#ffffff">
+    <div ref="{{ howStickyRef }}" style="position:sticky; top:0; height:100vh; box-sizing:border-box; padding:120px clamp(24px, 5vw, 72px) 64px; display:flex; flex-direction:column; justify-content:center; gap:clamp(40px, 8vh, 80px)">
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <div style="font-size:15px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:var(--color-accent-300)">How to order</div>
+        <h2 style="margin:0; font-family:var(--font-heading); font-weight:400; font-size:clamp(40px, 5.5vw, 72px); line-height:1">Three steps to your food</h2>
+      </div>
+      <div ref="{{ stepsRef }}" style="position:relative; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; max-width:1200px">
+        <div style="position:absolute; top:34px; left:calc((100% - 48px) / 6); right:calc((100% - 48px) / 6); height:4px; border-radius:2px; background:rgba(255,255,255,0.22)">
+          <div ref="{{ lineRef }}" style="height:100%; border-radius:2px; background:var(--color-accent); transform-origin:0 50%; transform:scaleX(1)"></div>
+        </div>
+        <div data-step="1" style="position:relative; display:flex; flex-direction:column; align-items:center; gap:18px; text-align:center; transition:opacity 450ms ease">
+          <div data-dot="1" style="width:72px; height:72px; border-radius:999px; box-sizing:border-box; border:3px solid var(--color-accent); background:var(--color-accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:30px; transition:background-color 450ms ease, border-color 450ms ease">1</div>
+          <div style="font-family:var(--font-heading); font-size:clamp(24px, 2.6vw, 34px); line-height:1.05">Call or WhatsApp</div>
+          <div style="font-size:17px; line-height:1.5; max-width:30ch">0300 - 36 46 405<br>0311 - 11 46 405</div>
+        </div>
+        <div data-step="1" style="position:relative; display:flex; flex-direction:column; align-items:center; gap:18px; text-align:center; transition:opacity 450ms ease">
+          <div data-dot="1" style="width:72px; height:72px; border-radius:999px; box-sizing:border-box; border:3px solid var(--color-accent); background:var(--color-accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:30px; transition:background-color 450ms ease, border-color 450ms ease">2</div>
+          <div style="font-family:var(--font-heading); font-size:clamp(24px, 2.6vw, 34px); line-height:1.05">We fry it</div>
+          <div style="font-size:17px; line-height:1.5; max-width:30ch">Cooked to order in our kitchen.</div>
+        </div>
+        <div data-step="1" style="position:relative; display:flex; flex-direction:column; align-items:center; gap:18px; text-align:center; transition:opacity 450ms ease">
+          <div data-dot="1" style="width:72px; height:72px; border-radius:999px; box-sizing:border-box; border:3px solid var(--color-accent); background:var(--color-accent); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-size:30px; transition:background-color 450ms ease, border-color 450ms ease">3</div>
+          <div style="font-family:var(--font-heading); font-size:clamp(24px, 2.6vw, 34px); line-height:1.05">Pick up or delivery</div>
+          <div style="font-size:17px; line-height:1.5; max-width:30ch">Collect from 204-C Main Market, Satellite Town, or we bring it to you.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section ref="{{ bandRef }}" style="position:relative; height:220vh; background:#ffffff">
+    <div style="position:sticky; top:0; height:100vh; overflow:hidden">
+      <div ref="{{ bandClipRef }}" style="position:absolute; inset:0; clip-path:inset(0px 0px 0px 0px round 0px); background:var(--color-neutral-800); will-change:clip-path">
+        <image-slot id="web-band" shape="rect" src="images/band.jpg" placeholder="Band photo: food packed for takeaway or delivery"></image-slot>
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0.25) 70%); pointer-events:none"></div>
+        <div ref="{{ bandTextRef }}" style="position:absolute; left:clamp(24px, 6vw, 96px); right:clamp(24px, 6vw, 96px); bottom:clamp(40px, 9vh, 96px); display:flex; flex-direction:column; gap:20px; color:#ffffff; will-change:transform, opacity">
+          <span style="align-self:flex-start; background:var(--color-accent); color:#ffffff; font-size:15px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; padding:8px 18px; border-radius:999px">Takeaway &amp; Delivery</span>
+          <h2 style="margin:0; font-family:var(--font-heading); font-weight:400; font-size:clamp(44px, 7vw, 104px); line-height:0.95; text-wrap:balance">Order on Call or WhatsApp</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px 40px">
+            <a href="tel:+923003646405" style="font-size:clamp(28px, 3.4vw, 46px); font-weight:700; letter-spacing:0.03em; color:#ffffff; white-space:nowrap" style-hover="color:var(--color-accent-300)">0300 - 36 46 405</a>
+            <a href="tel:+923111146405" style="font-size:clamp(28px, 3.4vw, 46px); font-weight:700; letter-spacing:0.03em; color:#ffffff; white-space:nowrap" style-hover="color:var(--color-accent-300)">0311 - 11 46 405</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="visit" style="background:#000000; color:#ffffff; padding:clamp(64px, 8vw, 104px) clamp(24px, 5vw, 72px) 40px; display:flex; flex-direction:column; gap:56px">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:40px; max-width:1200px">
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div style="display:flex; align-items:center; gap:14px">
+          <span style="width:64px; height:64px; border-radius:999px; background:var(--color-bg); display:flex; align-items:center; justify-content:center; flex:none">
+            <svg width="29" height="36" viewBox="0 0 56 70"><path d="M28 2 C 40 18, 54 28, 50 44 A 22 22 0 0 1 6 44 C 3 31, 14 28, 18 16 C 22 26, 24 28, 28 30 C 30 22, 29 12, 28 2 Z" fill="var(--color-accent-700)"></path><path d="M28 34 C 36 42, 40 46, 38 53 A 10 10 0 0 1 18 53 C 17 46, 24 42, 28 34 Z" fill="var(--color-accent-400)"></path></svg>
+          </span>
+          <span style="font-family:var(--font-heading); font-size:44px; line-height:1">Fry It</span>
+        </div>
+        <div style="font-size:15px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; line-height:1.7">Burgers · Wraps · Fries<br>Pasta · Wings</div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start">
+        <span style="width:56px; height:56px; border-radius:999px; background:var(--color-accent-600); display:flex; align-items:center; justify-content:center; flex:none">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        </span>
+        <div style="display:flex; flex-direction:column; gap:6px">
+          <div style="font-size:14px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:var(--color-accent-300)">Visit</div>
+          <div style="font-size:20px; font-weight:700; line-height:1.4">204-C Main Market<br>Satellite Town, Gujranwala</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start">
+        <span style="width:56px; height:56px; border-radius:999px; background:var(--color-accent-600); display:flex; align-items:center; justify-content:center; flex:none">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.910a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </span>
+        <div style="display:flex; flex-direction:column; gap:6px">
+          <div style="font-size:14px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:var(--color-accent-300)">Order on Call or WhatsApp</div>
+          <a href="tel:+923003646405" style="font-size:20px; font-weight:700; line-height:1.4; color:#ffffff" style-hover="color:var(--color-accent-300)">0300 - 36 46 405</a>
+          <a href="tel:+923111146405" style="font-size:20px; font-weight:700; line-height:1.4; color:#ffffff" style-hover="color:var(--color-accent-300)">0311 - 11 46 405</a>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:14px; color:rgba(255,255,255,0.7)">© 2026 Fry It · Takeaway &amp; Delivery</div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const MENU = [
+  { name: 'Chicken Burgers', items: [['Zinger', 490], ['Fillet', 450], ['Grill', 520]] },
+  { name: 'Beef Burgers', items: [['Smash', 590], ['Patty', 540], ['Classic', 510]] },
+  { name: 'Wraps', items: [['Grill Wrap', 470], ['Tortilla Wrap', 430], ['Crispy Wrap', 450]] },
+  { name: 'Fries', items: [['Plain', 160], ['Curly', 260], ['Loaded', 410]] },
+  { name: 'Pasta', items: [['Alfredo', 560], ['Penne', 520], ['Red Sauce', 490]] },
+  { name: 'Wings', items: [['Crispy · 6 pc', 450], ['Honey · 6 pc', 490]] }
+];
+const EASE = 'cubic-bezier(.2,.7,.2,1)';
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const smooth = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+class Component extends DCLogic {
+  state = { open: -1 };
+  headerRef = React.createRef(); heroRef = React.createRef(); heroHeadRef = React.createRef(); heroClipRef = React.createRef();
+  coinRef = React.createRef(); flameOutRef = React.createRef(); flameInRef = React.createRef(); wordRef = React.createRef();
+  headlineRef = React.createRef(); subRef = React.createRef();
+  statsRef = React.createRef(); tilesRef = React.createRef();
+  howRef = React.createRef(); howStickyRef = React.createRef(); stepsRef = React.createRef(); lineRef = React.createRef();
+  bandRef = React.createRef(); bandClipRef = React.createRef(); bandTextRef = React.createRef();
+  observers = []; timers = [];
+
+  componentDidMount() {
+    this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => { this.raf = null; this.update(); });
+    };
+    document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', this.onScroll);
+    if (this.reduced) this.applyStatic();
+    else { this.intro(); this.setupReveal(); this.setupCount(); }
+    this.update();
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('scroll', this.onScroll, { capture: true });
+    window.removeEventListener('resize', this.onScroll);
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.observers.forEach(o => o.disconnect());
+    this.timers.forEach(clearTimeout);
+  }
+
+  applyStatic() {
+    const set = (r, css) => { if (r.current) Object.assign(r.current.style, css); };
+    set(this.heroRef, { height: '100vh' });
+    set(this.bandRef, { height: '100vh' });
+    set(this.howRef, { height: 'auto' });
+    set(this.howStickyRef, { position: 'relative', height: 'auto', minHeight: '100vh' });
+  }
+
+  intro() {
+    const steps = [
+      [this.coinRef, 'scale(0.6)', 80],
+      [this.flameOutRef, 'translateY(18%) scale(0.5)', 320],
+      [this.wordRef, 'translateX(-14px)', 480],
+      [this.flameInRef, 'scale(0)', 620],
+      [this.headlineRef, 'translateY(24px)', 700],
+      [this.subRef, 'translateY(16px)', 820]
+    ];
+    steps.forEach(([r, from]) => { const el = r.current; if (!el) return; el.style.transition = 'none'; el.style.opacity = '0'; el.style.transform = from; });
+    void document.body.offsetHeight;
+    steps.forEach(([r, , delay]) => {
+      this.timers.push(setTimeout(() => {
+        const el = r.current; if (!el) return;
+        el.style.transition = `opacity 500ms ${EASE}, transform 550ms ${EASE}`;
+        el.style.opacity = '1'; el.style.transform = 'none';
+      }, delay));
+    });
+  }
+
+  setupReveal() {
+    const box = this.tilesRef.current; if (!box) return;
+    const tiles = [...box.querySelectorAll('[data-tile]')];
+    tiles.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translateY(28px)'; });
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      tiles.forEach((el, i) => {
+        el.style.transition = `opacity 500ms ${EASE} ${i * 90}ms, transform 550ms ${EASE} ${i * 90}ms`;
+        el.style.opacity = '1'; el.style.transform = 'none';
+      });
+      io.disconnect();
+    }, { threshold: 0.12 });
+    io.observe(box); this.observers.push(io);
+  }
+
+  setupCount() {
+    const box = this.statsRef.current; if (!box) return;
+    const nums = [...box.querySelectorAll('[data-count]')];
+    nums.forEach(el => { el.textContent = '0'; });
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      const t0 = performance.now(), dur = 900;
+      const tick = now => {
+        const k = clamp01((now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        nums.forEach(el => { el.textContent = String(Math.round(+el.dataset.count * e)); });
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      io.disconnect();
+    }, { threshold: 0.4 });
+    io.observe(box); this.observers.push(io);
+  }
+
+  progress(ref) {
+    const el = ref.current; if (!el) return 0;
+    const r = el.getBoundingClientRect(), span = r.height - window.innerHeight;
+    return span > 0 ? clamp01(-r.top / span) : (r.top <= 0 ? 1 : 0);
+  }
+
+  update() {
+    const vh = window.innerHeight, vw = window.innerWidth;
+    const hero = this.heroRef.current, header = this.headerRef.current;
+    if (hero && header) {
+      const scrolled = hero.getBoundingClientRect().top < -8;
+      if (scrolled !== this.scrolled) {
+        this.scrolled = scrolled;
+        header.style.height = scrolled ? '68px' : '96px';
+        header.style.backgroundColor = scrolled ? '#000000' : 'rgba(0,0,0,0)';
+        header.style.boxShadow = scrolled ? '0 8px 24px rgba(0,0,0,0.25)' : 'none';
+      }
+    }
+    const side0 = Math.min(56, vw * 0.05);
+    const head = this.heroHeadRef.current, clip = this.heroClipRef.current;
+    if (head && clip) {
+      const p = this.reduced ? 0 : smooth(this.progress(this.heroRef)), e = 1 - p;
+      const top0 = Math.min(head.offsetTop + head.offsetHeight + 32, vh - 160);
+      clip.style.clipPath = `inset(${top0 * e}px ${side0 * e}px ${40 * e}px ${side0 * e}px round ${36 * e}px)`;
+      head.style.opacity = String(clamp01(1 - p * 1.6));
+      head.style.translate = `0 ${-p * 90}px`;
+    }
+    const bclip = this.bandClipRef.current, btext = this.bandTextRef.current;
+    if (bclip && btext) {
+      const p = this.reduced ? 1 : smooth(this.progress(this.bandRef)), e = 1 - p;
+      bclip.style.clipPath = `inset(${vh * 0.12 * e}px ${vw * 0.08 * e}px ${vh * 0.12 * e}px ${vw * 0.08 * e}px round ${40 * e}px)`;
+      const t = clamp01((p - 0.55) / 0.4);
+      btext.style.opacity = String(t);
+      btext.style.translate = `0 ${(1 - t) * 28}px`;
+    }
+    const line = this.lineRef.current, steps = this.stepsRef.current;
+    if (line && steps) {
+      const p = this.reduced ? 1 : this.progress(this.howRef);
+      line.style.transform = `scaleX(${p})`;
+      const items = steps.querySelectorAll('[data-step]'), dots = steps.querySelectorAll('[data-dot]'), n = items.length;
+      items.forEach((el, i) => {
+        const on = p >= i / (n - 1) - 0.001;
+        el.style.opacity = on ? '1' : '0.45';
+        dots[i].style.backgroundColor = on ? 'var(--color-accent)' : '#000000';
+        dots[i].style.borderColor = on ? 'var(--color-accent)' : 'rgba(255,255,255,0.5)';
+      });
+    }
+  }
+
+  renderVals() {
+    const open = this.state.open;
+    return {
+      headerRef: this.headerRef, heroRef: this.heroRef, heroHeadRef: this.heroHeadRef, heroClipRef: this.heroClipRef,
+      coinRef: this.coinRef, flameOutRef: this.flameOutRef, flameInRef: this.flameInRef, wordRef: this.wordRef,
+      headlineRef: this.headlineRef, subRef: this.subRef, statsRef: this.statsRef, tilesRef: this.tilesRef,
+      howRef: this.howRef, howStickyRef: this.howStickyRef, stepsRef: this.stepsRef, lineRef: this.lineRef,
+      bandRef: this.bandRef, bandClipRef: this.bandClipRef, bandTextRef: this.bandTextRef,
+      leave: () => this.setState({ open: -1 }),
+      tiles: MENU.map((m, i) => {
+        const on = open === i;
+        return {
+          name: m.name,
+          slot: 'web-tile-' + i,
+          src: 'images/' + ['chicken','hero','wraps','fries','pasta','wings'][i] + '.jpg',
+          photo: m.name + ' photo',
+          from: 'Rs ' + Math.min(...m.items.map(x => x[1])),
+          count: m.items.length + ' items',
+          items: m.items.map(([n, p]) => ({ n, p: 'Rs ' + p })),
+          corner: on ? '96px' : '24px',
+          zoom: on ? '1.06' : '1',
+          enter: () => { if (this.state.open !== i) this.setState({ open: i }); }
+        };
+      })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

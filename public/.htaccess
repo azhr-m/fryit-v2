@@ -1,0 +1,80 @@
+# Fry It: static site config for Apache / LiteSpeed (cPanel).
+# Copied into out/ by `npm run build`; upload it with the rest of out/.
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------------
+# Canonical host: https://fryit.pk (www -> non-www, http -> https).
+# SSL must stay active in cPanel > SSL/TLS Status.
+# ---------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ---------------------------------------------------------------
+# MIME types
+# ---------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType application/manifest+json  webmanifest
+  AddType application/json           json
+  AddType image/webp                 webp
+  AddType image/avif                 avif
+  AddType image/svg+xml              svg
+  AddType font/woff2                 woff2
+  AddType text/plain                 txt
+  AddCharset utf-8 .txt .json .webmanifest .xml .html .css .js .svg
+</IfModule>
+
+# ---------------------------------------------------------------
+# Compression
+# ---------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml
+  AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
+  AddOutputFilterByType DEFLATE application/manifest+json image/svg+xml
+</IfModule>
+
+# ---------------------------------------------------------------
+# Caching
+# JS/CSS/fonts live in /_next/static with content hashes -> 1 year.
+# Photos in /img keep their names when replaced -> 7 days.
+# HTML and text endpoints -> always revalidate so menu changes show up.
+# ---------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                         "access plus 1 hour"
+  ExpiresByType text/html                "access plus 0 seconds"
+  ExpiresByType text/plain               "access plus 0 seconds"
+  ExpiresByType application/json         "access plus 0 seconds"
+  ExpiresByType application/xml          "access plus 0 seconds"
+  ExpiresByType text/css                 "access plus 1 year"
+  ExpiresByType application/javascript   "access plus 1 year"
+  ExpiresByType text/javascript          "access plus 1 year"
+  ExpiresByType font/woff2               "access plus 1 year"
+  ExpiresByType image/webp               "access plus 7 days"
+  ExpiresByType image/jpeg               "access plus 7 days"
+  ExpiresByType image/png                "access plus 7 days"
+  ExpiresByType image/svg+xml            "access plus 7 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt|json|xml|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

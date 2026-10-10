@@ -1,0 +1,22 @@
+import { business, fullAddress, siteUrl } from '@/data/business';
+import { menu, menuUpdated } from '@/data/menu';
+import { whatsappUrl } from '@/lib/whatsapp';
+
+export const dynamic = 'force-static';
+
+export function GET() {
+  return Response.json({
+    restaurant: business.name,
+    url: siteUrl,
+    address: fullAddress,
+    phones: business.phones,
+    whatsapp: whatsappUrl(),
+    service: business.service,
+    currency: business.currency,
+    updated: menuUpdated,
+    categories: menu.map((c) => ({
+      name: c.name,
+      items: c.items.map((i) => ({ name: i.name, price: i.price })),
+    })),
+  });
+}

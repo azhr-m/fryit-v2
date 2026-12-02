@@ -1,5 +1,8 @@
 import { business, telHref } from '@/data/business';
 import { menu, menuUpdated, menuUpdatedLabel } from '@/data/menu';
+import Image from 'next/image';
+import { Download, Expand } from 'lucide-react';
+import printedMenu from '@/assets/images/printed-menu.png';
 import { MenuCard } from './MenuCard';
 import { Reveal } from './motion/Reveal';
 
@@ -23,6 +26,37 @@ export function MenuGrid() {
           </div>
         ))}
       </Reveal>
+      <div className="printed">
+        <a className="printed-thumb" href="/menu/fryit-menu.png" target="_blank" rel="noopener">
+          <Image
+            src={printedMenu}
+            alt="Fry It printed A4 menu with every category and price"
+            fill
+            sizes="(max-width: 767px) 60vw, 260px"
+            placeholder="blur"
+            quality={75}
+          />
+          <span className="sr-only"> (open full size)</span>
+        </a>
+        <div className="printed-text">
+          <div className="eyebrow">Printed menu</div>
+          <h3 className="printed-title">Take the full menu with you</h3>
+          <p>
+            The same menu we hand out at the counter, on one A4 page. Save it to your phone or print it for the office
+            fridge.
+          </p>
+          <div className="printed-actions">
+            <a className="printed-btn printed-btn-primary" href="/menu/fryit-menu.pdf" download="Fry-It-Menu.pdf">
+              <Download size={20} strokeWidth={2.5} aria-hidden="true" />
+              Download PDF
+            </a>
+            <a className="printed-btn printed-btn-ghost" href="/menu/fryit-menu.png" target="_blank" rel="noopener">
+              <Expand size={18} strokeWidth={2.5} aria-hidden="true" />
+              View full size
+            </a>
+          </div>
+        </div>
+      </div>
       <p className="menu-note">
         Open a category, then tap any item to order it on WhatsApp, or call{' '}
         <a href={telHref(0)} data-lead="call" data-lead-location="menu-note">

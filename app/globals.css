@@ -1274,6 +1274,132 @@ html:not(.js) .card-open::after {
   transition: background-color 300ms ease;
 }
 
+.printed {
+  position: relative;
+  max-width: var(--max);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  padding: clamp(28px, 4vw, 48px) clamp(28px, 5vw, 64px);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.printed-thumb {
+  position: relative;
+  display: block;
+  width: clamp(180px, 20vw, 240px);
+  aspect-ratio: 2160 / 3054;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+  rotate: -3deg;
+  box-shadow: 10px 12px 0 var(--ink);
+  transition:
+    rotate 450ms var(--ease),
+    translate 450ms var(--ease),
+    box-shadow 450ms var(--ease);
+}
+
+.printed-thumb img {
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .printed-thumb:hover {
+    rotate: 0deg;
+    translate: -3px -4px;
+    box-shadow: 14px 16px 0 var(--accent);
+  }
+}
+
+.printed-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.printed-title {
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1;
+}
+
+.printed-text p {
+  max-width: 44ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--neutral-800);
+}
+
+.printed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.printed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+.printed-btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.printed-btn-primary:hover {
+  background: var(--accent-fill);
+}
+
+.printed-btn-ghost {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.printed-btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 767.98px) {
+  .printed {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    padding: 32px 22px;
+  }
+
+  .printed-thumb {
+    width: min(60vw, 230px);
+  }
+
+  .printed-text {
+    align-items: center;
+  }
+
+  .printed-actions,
+  .printed-btn {
+    width: 100%;
+  }
+}
+
 .menu-note {
   max-width: var(--max);
   font-size: 15px;

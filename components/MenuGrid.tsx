@@ -24,7 +24,7 @@ export function MenuGrid() {
         ))}
       </Reveal>
       <p className="menu-note">
-        Tap any item to order it on WhatsApp, or call{' '}
+        Open a category, then tap any item to order it on WhatsApp, or call{' '}
         <a href={telHref(0)} data-lead="call" data-lead-location="menu-note">
           {business.phonesDisplay[0]}
         </a>

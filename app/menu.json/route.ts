@@ -16,7 +16,7 @@ export function GET() {
     updated: menuUpdated,
     categories: menu.map((c) => ({
       name: c.name,
-      items: c.items.map((i) => ({ name: i.name, price: i.price })),
+      items: c.items.map((i) => ({ name: i.name, price: i.price, ...(i.desc && { description: i.desc }) })),
     })),
   });
 }

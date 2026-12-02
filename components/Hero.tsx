@@ -1,68 +1,99 @@
-'use client';
-
 import Image from 'next/image';
-import { useRef } from 'react';
-import heroImg from '@/assets/images/hero.jpg';
-import { business } from '@/data/business';
-import { Flame } from './Logo';
-import { clamp01, easeInOutQuad, useScrollProgress } from './motion/useScrollProgress';
+import { ArrowDown, Phone } from 'lucide-react';
+import { business, telHref } from '@/data/business';
+import { formatPrice, menu, menuStats, type MenuItem } from '@/data/menu';
+import { whatsappUrl } from '@/lib/whatsapp';
+import { WhatsAppIcon } from './WhatsAppIcon';
+
+/** Looks an item up by name so the hero's price tags always match the menu. */
+const item = (name: string) => {
+  const found = menu.flatMap((c) => c.items).find((i) => i.name === name);
+  if (!found?.image) throw new Error(`Hero: menu item "${name}" missing or has no photo`);
+  return found as MenuItem & { image: NonNullable<MenuItem['image']> };
+};
+
+const shots = [
+  { cls: 'shot-main', item: item('FryIt Power Smash'), sizes: '(max-width: 900px) 70vw, 420px', priority: true },
+  { cls: 'shot-side', item: item('FryIt Special Zinger'), sizes: '(max-width: 900px) 50vw, 300px' },
+  { cls: 'shot-top', item: item('Crispy Wings · 6 pc'), sizes: '(max-width: 900px) 36vw, 220px' },
+];
 
 export function Hero() {
-  const headRef = useRef<HTMLDivElement>(null);
-  const clipRef = useRef<HTMLDivElement>(null);
-
-  const sectionRef = useScrollProgress<HTMLElement>((raw, reduced) => {
-    const head = headRef.current;
-    const clip = clipRef.current;
-    if (!head || !clip) return;
-    const vh = window.innerHeight;
-    const side0 = Math.min(56, window.innerWidth * 0.05);
-    // Reduced motion: hold the readable start state (text + inset photo), no scroll theatre.
-    const p = reduced ? 0 : easeInOutQuad(raw);
-    const e = 1 - p;
-    const top0 = Math.min(head.offsetTop + head.offsetHeight + 32, vh - 160);
-    clip.style.clipPath = `inset(${top0 * e}px ${side0 * e}px ${40 * e}px ${side0 * e}px round ${36 * e}px)`;
-    head.style.opacity = String(clamp01(1 - p * 1.6));
-    head.style.translate = `0 ${-p * 90}px`;
-  });
-
   return (
-    <section id="top" ref={sectionRef} className="hero" aria-labelledby="hero-title">
-      <div className="hero-stage">
-        <div ref={headRef} className="hero-head">
-          <div className="hero-brand" aria-hidden="true">
-            <span className="logo-coin intro-coin" data-intro>
-              <Flame width="46%" height="58%" intro />
-            </span>
-            <span className="logo-word intro-word" data-intro>
-              Fry It
-            </span>
-          </div>
-          <h1 id="hero-title" className="intro-h1" data-intro>
-            Hot, fast,
-            <br />
-            handed over.
-            <span className="sr-only">
-              {' '}
-              Fry It: burgers, wraps, fries, pasta and wings in Satellite Town, Gujranwala.
-            </span>
-          </h1>
-          <div className="hero-sub intro-sub" data-intro>
-            <span className="pill">{business.service}</span>
-            <span className="hero-cuisines">{business.cuisines.join(' · ')}</span>
-          </div>
+    <section id="top" className="hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="hero-eyebrow intro-eyebrow" data-intro>
+          <span className="hero-dot" aria-hidden="true" />
+          {business.address.area}, {business.address.city}
+        </p>
+        <h1 id="hero-title" className="intro-h1" data-intro>
+          Hot, fast, <em>handed over.</em>
+          <span className="sr-only">
+            {' '}
+            Fry It: burgers, wraps, fries, pasta and wings in Satellite Town, Gujranwala.
+          </span>
+        </h1>
+        <p className="hero-lead intro-sub" data-intro>
+          Smash burgers, zingers, wraps, loaded fries and wings, made to order for {business.service.toLowerCase()}.
+          Menu from <strong>{formatPrice(menuStats.minPrice)}</strong>.
+        </p>
+        <div className="hero-ctas intro-ctas" data-intro>
+          <a
+            className="hero-btn hero-btn-primary"
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener"
+            data-lead="whatsapp"
+            data-lead-location="hero"
+          >
+            <WhatsAppIcon size={22} />
+            Order on WhatsApp
+          </a>
+          <a className="hero-btn hero-btn-ghost" href="#menu">
+            See the menu
+            <ArrowDown size={18} strokeWidth={2.5} aria-hidden="true" />
+          </a>
         </div>
-        <div ref={clipRef} className="hero-clip">
-          <Image
-            src={heroImg}
-            alt="Juicy burger and golden fries on a dark background at Fry It, Satellite Town, Gujranwala"
-            fill
-            sizes="100vw"
-            placeholder="blur"
-            preload
-            fetchPriority="high"
-            quality={70}
-          />
+        <a className="hero-call intro-ctas" data-intro href={telHref(0)} data-lead="call" data-lead-location="hero">
+          <Phone size={16} strokeWidth={2.5} aria-hidden="true" />
+          Or call <strong>{business.phonesDisplay[0]}</strong>
+        </a>
+      </div>
+
+      <div className="hero-art" aria-hidden="true">
+        <div className="hero-glow" />
+        {shots.map(({ cls, item: it, sizes, priority }) => (
+          <figure key={cls} className={`shot ${cls}`} data-intro>
+            <div className="shot-img">
+              <Image
+                src={it.image}
+                alt=""
+                fill
+                sizes={sizes}
+                placeholder="blur"
+                quality={75}
+                {...(priority ? { preload: true, fetchPriority: 'high' as const } : {})}
+              />
+            </div>
+            <figcaption className="shot-tag">
+              <span>{it.name.replace(/ · .*$/, '')}</span>
+              <strong>{formatPrice(it.price)}</strong>
+            </figcaption>
+          </figure>
+        ))}
+        <div className="hero-badge" data-intro>
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <path id="badge-ring" d="M50 50 m-37 0 a37 37 0 1 1 74 0 a37 37 0 1 1 -74 0" />
+            </defs>
+            {/* textLength = ring circumference (2π·37), so the phrase closes the circle exactly. */}
+            <text textLength="232" lengthAdjust="spacing">
+              <textPath href="#badge-ring" textLength="232" lengthAdjust="spacing">
+                {'MADE TO ORDER · SERVED HOT · '}
+              </textPath>
+            </text>
+          </svg>
+          <span className="hero-badge-star">★</span>
         </div>
       </div>
     </section>

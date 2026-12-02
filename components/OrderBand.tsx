@@ -1,68 +1,60 @@
-'use client';
-
 import Image from 'next/image';
-import { useRef } from 'react';
-import bandImg from '@/assets/images/band.jpg';
+import { Phone } from 'lucide-react';
 import { business, telHref } from '@/data/business';
+import { menu } from '@/data/menu';
 import { whatsappUrl } from '@/lib/whatsapp';
-import { clamp01, easeInOutQuad, useScrollProgress } from './motion/useScrollProgress';
+import { Flame } from './Logo';
+import { Reveal } from './motion/Reveal';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
+// Dishes not already shown in the hero, so the page doesn't repeat itself.
+const tiles = ['Charcoal Grilled', 'Crispy Wrap', 'Chicken Nuggets · 6 pc', 'Tortilla Wrap'].map((name) => {
+  const item = menu.flatMap((c) => c.items).find((i) => i.name === name);
+  if (!item?.image) throw new Error(`OrderBand: menu item "${name}" missing or has no photo`);
+  return { name: name.replace(/ · .*$/, ''), image: item.image };
+});
+
 export function OrderBand() {
-  const clipRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-
-  const sectionRef = useScrollProgress<HTMLElement>((raw, reduced) => {
-    const clip = clipRef.current;
-    const text = textRef.current;
-    if (!clip || !text) return;
-    const vh = window.innerHeight;
-    const vw = window.innerWidth;
-    const p = reduced ? 1 : easeInOutQuad(raw);
-    const e = 1 - p;
-    clip.style.clipPath = `inset(${vh * 0.12 * e}px ${vw * 0.08 * e}px ${vh * 0.12 * e}px ${vw * 0.08 * e}px round ${40 * e}px)`;
-    const t = clamp01((p - 0.55) / 0.4);
-    text.style.opacity = String(t);
-    text.style.translate = `0 ${(1 - t) * 28}px`;
-    text.style.visibility = t === 0 ? 'hidden' : '';
-  });
-
   return (
-    <section id="order" ref={sectionRef} className="band" aria-labelledby="band-title">
-      <div className="band-stage">
-        <div ref={clipRef} className="band-clip">
-          <Image
-            src={bandImg}
-            alt="Hot fries packed in a takeaway box, ready for pickup or delivery"
-            fill
-            sizes="100vw"
-            placeholder="blur"
-            quality={65}
-          />
-          <div className="band-shade" />
-          <div ref={textRef} className="band-text">
-            <span className="pill">{business.service}</span>
-            <h2 id="band-title">Order on Call or WhatsApp</h2>
-            <div className="band-phones">
-              {business.phones.map((_, i) => (
-                <a key={i} href={telHref(i)} data-lead="call" data-lead-location="band">
-                  {business.phonesDisplay[i]}
-                </a>
-              ))}
-            </div>
-            <a
-              className="band-wa"
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener"
-              data-lead="whatsapp"
-              data-lead-location="band"
-            >
-              <WhatsAppIcon size={20} /> WhatsApp us
-            </a>
-          </div>
+    <section id="order" className="band" aria-labelledby="band-title">
+      <Reveal className="band-panel">
+        <div className="band-flame" aria-hidden="true">
+          <Flame width="100%" height="100%" />
         </div>
-      </div>
+
+        <div className="band-text">
+          <span className="band-pill">{business.service}</span>
+          <h2 id="band-title">Order on Call or WhatsApp</h2>
+          <p className="band-lead">Tell us what you want. We fry it fresh and hand it over hot.</p>
+          <div className="band-phones">
+            {business.phones.map((_, i) => (
+              <a key={i} href={telHref(i)} data-lead="call" data-lead-location="band">
+                <Phone size={22} strokeWidth={2.5} aria-hidden="true" />
+                {business.phonesDisplay[i]}
+              </a>
+            ))}
+          </div>
+          <a
+            className="band-wa"
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noopener"
+            data-lead="whatsapp"
+            data-lead-location="band"
+          >
+            <WhatsAppIcon size={22} /> Order on WhatsApp
+          </a>
+        </div>
+
+        <ul className="band-tiles" aria-hidden="true">
+          {tiles.map((t, i) => (
+            <li key={t.name} className="band-tile" style={{ '--stagger': `${150 + i * 90}ms` } as React.CSSProperties}>
+              <Image src={t.image} alt="" fill sizes="(max-width: 900px) 40vw, 240px" quality={75} />
+              <span>{t.name}</span>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

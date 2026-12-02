@@ -31,7 +31,7 @@ export function buildLlmsTxt({ full = false } = {}) {
     '',
     `## Menu (prices in PKR, updated ${menuUpdated})`,
     '',
-    ...menu.flatMap((c) => [`### ${c.name}`, '', ...c.items.map((i) => `- ${i.name}: ${formatPrice(i.price)}`), '']),
+    ...menu.flatMap((c) => [`### ${c.name}`, '', ...c.items.map((i) => `- ${i.name}: ${formatPrice(i.price)}${i.desc ? ` (${i.desc})` : ''}`), '']),
     '## Machine-readable',
     '',
     `- [Menu JSON](${siteUrl}/menu.json): every category, item and price`,

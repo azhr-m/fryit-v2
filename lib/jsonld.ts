@@ -94,6 +94,7 @@ export function pageJsonLd() {
           hasMenuItem: c.items.map((i) => ({
             '@type': 'MenuItem',
             name: i.name,
+            ...(i.desc && { description: i.desc }),
             offers: { '@type': 'Offer', price: i.price, priceCurrency: business.currency },
           })),
         })),

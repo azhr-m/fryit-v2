@@ -54,10 +54,10 @@ Fields are `null` in `data/business.ts` until they're confirmed. The site, FAQ a
 - [ ] Geo-coordinates → `geo` (adds `geo.position`/`ICBM` meta + JSON-LD `geo`)
 - [ ] Google Business Profile, Instagram and Facebook URLs → `sameAs`
 - [ ] FAQ answers in `data/faq.ts`
-- [ ] Real food photography to replace the Unsplash placeholders in `assets/images/` (hero ≥ 2400px, cards ≥ 1200px)
+- [ ] Real photos still needed for the pasta cover/items, and curly and loaded fries. The current item photos are 640px; 1200px+ versions would look sharper on large screens
 
 ## Deliberate deviations from the handoff
 
 - **Text-bearing terracotta fills use `#AF5F2B`** (`--accent-fill`) instead of `#C67139`. White 15px text on `#C67139` is 3.6:1, which fails WCAG AA. `#AF5F2B` is 4.67:1. `#C67139` is still used for the progress line, step circles and other non-text accents.
-- **Reduced motion keeps the hero in its start state** (text + inset photo, 100vh), as the reference build does. Fully expanding it would hide the headline. The order band does render full-bleed.
+- **The hero is a static two-column layout** (copy + CTAs, photo stack of menu items). Its price tags are looked up from `data/menu.ts` by item name, so renaming one of those three items fails the build on purpose.
 - **FAQ is always expanded** (no accordion), so the Q&A is visible to readers and answer engines.

@@ -2,10 +2,10 @@
 
 import Image from 'next/image';
 import { useRef } from 'react';
-import { ArrowRight, Star, X } from 'lucide-react';
+import { ArrowRight, ShoppingBag, X } from 'lucide-react';
 import { formatPrice, fromPrice, type MenuCategory } from '@/data/menu';
-import { whatsappItemUrl } from '@/lib/whatsapp';
-import { Flame } from './Logo';
+import { openCart, useCart } from '@/lib/cart';
+import { DishList } from './DishList';
 
 /**
  * Category card. Clicking it opens a modal <dialog> listing the category's items with photos.
@@ -20,6 +20,7 @@ export function MenuCard({ category }: { category: MenuCategory }) {
 
   const open = () => dialogRef.current?.showModal();
   const close = () => dialogRef.current?.close();
+  const cart = useCart();
 
   return (
     <article className="card" aria-labelledby={headingId}>
@@ -80,45 +81,26 @@ export function MenuCard({ category }: { category: MenuCategory }) {
               <X size={22} strokeWidth={2.5} aria-hidden="true" />
             </button>
           </div>
-          <ul className="sheet-list">
-            {category.items.map((item) => (
-              <li key={item.name}>
-                <a
-                  className="dish"
-                  href={whatsappItemUrl(item.name, category.name, item.price)}
-                  target="_blank"
-                  rel="noopener"
-                  data-lead="whatsapp"
-                  data-lead-location={`menu:${category.slug}`}
-                >
-                  <span className="dish-thumb">
-                    {item.image ? (
-                      <Image src={item.image} alt="" fill sizes="88px" quality={70} />
-                    ) : (
-                      <Flame width={28} height={35} />
-                    )}
-                  </span>
-                  <span className="dish-text">
-                    <span className="dish-name">
-                      {item.name}
-                      {item.special && (
-                        <span className="dish-star" title="Fry It special">
-                          <Star size={12} strokeWidth={0} fill="currentColor" aria-hidden="true" />
-                          <span className="sr-only"> (Fry It special)</span>
-                        </span>
-                      )}
-                    </span>
-                    {item.desc && <span className="dish-desc">{item.desc}</span>}
-                  </span>
-                  <data className="item-price" value={item.price}>
-                    {formatPrice(item.price)}
-                  </data>
-                  <span className="sr-only"> (order on WhatsApp)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="sheet-note">Tap an item to order it on WhatsApp.</p>
+          <DishList category={category} />
+          <p className="sheet-note">Add items to your cart, then check out once on WhatsApp.</p>
+          {cart.count > 0 && (
+            <div className="sheet-cart">
+              <button
+                type="button"
+                className="cart-fab"
+                onClick={() => {
+                  close();
+                  openCart();
+                }}
+              >
+                <ShoppingBag size={20} strokeWidth={2.5} aria-hidden="true" />
+                View cart
+                <span className="cart-fab-meta">
+                  {cart.count} {cart.count === 1 ? 'item' : 'items'} · {formatPrice(cart.total)}
+                </span>
+              </button>
+            </div>
+          )}
         </div>
       </dialog>
     </article>

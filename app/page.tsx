@@ -1,3 +1,4 @@
+import { Cart } from '@/components/Cart';
 import { Faq } from '@/components/Faq';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -29,6 +30,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileOrderBar />
+      <Cart />
       <LeadTracker />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(pageJsonLd()) }} />
     </>

@@ -1,6 +1,6 @@
 # Fry It — website
 
-Mobile-first landing page for Fry It (takeaway & delivery, Satellite Town, Gujranwala).
+Mobile-first site for Fry It (takeaway & delivery, Satellite Town, Gujranwala).
 Next.js 16 App Router + TypeScript, plain CSS tokens, no animation library. The design spec is in [design_handoff_fryit_website/](design_handoff_fryit_website/README.md).
 
 It builds to a **fully static site** (`output: 'export'`): plain HTML/CSS/JS/images in `out/`, no Node.js needed on the server.
@@ -16,7 +16,7 @@ npm run preview   # serve out/ at http://localhost:3123 to check the static buil
 
 1. `npm run package`: builds `out/` and zips its contents (including `.htaccess`) into `fryit-public_html.zip`.
 2. In cPanel File Manager, open `public_html/`, upload the zip, then right-click it and choose Extract. Delete the zip afterwards.
-3. Check `/`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/menu.json` and `/og.png`.
+3. Check `/`, `/menu/`, `/menu/burgers/`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/menu.json` and `/og.png`.
 
 For later updates, run `npm run package` again and re-upload the zip. Delete the old `_next/` folder first so stale files don't pile up.
 
@@ -28,9 +28,11 @@ For later updates, run `npm run package` again and re-upload the zip. Delete the
 |---|---|
 | Business facts (address, phones, hours, delivery areas…) | `data/business.ts` |
 | Menu + prices + photos (bump `menuUpdated` when prices change) | `data/menu.ts` |
+| Menu pages: `/menu/` and `/menu/<slug>/` titles, intros and Q&A (prices are looked up from `data/menu.ts`) | `data/menuPages.ts`, `app/menu/` |
+| Per-page title, description, canonical and share tags | `lib/metadata.ts` |
 | FAQ copy (visible section + `FAQPage` JSON-LD) | `data/faq.ts` |
 | Design tokens + all styles | `app/globals.css` |
-| JSON-LD (Restaurant, Organization, WebSite, Menu, FAQPage) | `lib/jsonld.ts` |
+| JSON-LD (Restaurant, Organization, WebSite, Menu, FAQPage, BreadcrumbList) | `lib/jsonld.ts` |
 | `llms.txt` / `llms-full.txt` / `menu.json` | `lib/llms.ts`, `app/*/route.ts` |
 | OG image, apple icon, 192/512 PNG icons (rendered to files at build) | `app/og.png/`, `app/apple-icon.png/`, `app/icon-*.png/` |
 | Apache config (MIME types, caching, compression, 404, HTTPS) | `public/.htaccess` |
@@ -49,10 +51,10 @@ No env file is needed. Optional:
 
 Fields are `null` in `data/business.ts` until they're confirmed. The site, FAQ and structured data adapt once they're filled in.
 
-- [ ] Opening hours → `openingHours`
+- [x] Opening hours → `openingHours`
 - [ ] Delivery areas, fee and minimum order → `deliveryAreas`, `deliveryFee`, `minimumOrder`
 - [ ] Geo-coordinates → `geo` (adds `geo.position`/`ICBM` meta + JSON-LD `geo`)
-- [ ] Google Business Profile, Instagram and Facebook URLs → `sameAs`
+- [x] Instagram, Facebook and TikTok URLs → `sameAs`
 - [ ] FAQ answers in `data/faq.ts`
 - [ ] Real photos still needed for the pasta cover/items, and curly and loaded fries. The current item photos are 640px; 1200px+ versions would look sharper on large screens
 

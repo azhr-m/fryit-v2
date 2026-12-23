@@ -1,6 +1,7 @@
-import { business, directionsUrl, fullAddress, siteUrl } from '@/data/business';
+import { business, directionsUrl, fullAddress, siteUrl, openingHoursText } from '@/data/business';
 import { faq } from '@/data/faq';
 import { formatPrice, menu, menuStats, menuUpdated } from '@/data/menu';
+import { menuPagePath, menuPages } from '@/data/menuPages';
 import { whatsappUrl } from './whatsapp';
 
 const TBC = 'To be confirmed — call or WhatsApp to check.';
@@ -8,9 +9,7 @@ const TBC = 'To be confirmed — call or WhatsApp to check.';
 /** llms.txt (https://llmstxt.org) built from the same data as the page. */
 export function buildLlmsTxt({ full = false } = {}) {
   const { address } = business;
-  const hours = business.openingHours
-    ? business.openingHours.map((h) => `${h.days.join(', ')} ${h.opens}–${h.closes}`).join('; ')
-    : TBC;
+  const hours = openingHoursText ?? TBC;
   const areas = business.deliveryAreas ? business.deliveryAreas.join(', ') : `${address.area}, ${address.city}. ${TBC}`;
 
   const lines = [
@@ -32,6 +31,11 @@ export function buildLlmsTxt({ full = false } = {}) {
     `## Menu (prices in PKR, updated ${menuUpdated})`,
     '',
     ...menu.flatMap((c) => [`### ${c.name}`, '', ...c.items.map((i) => `- ${i.name}: ${formatPrice(i.price)}${i.desc ? ` (${i.desc})` : ''}`), '']),
+    '## Pages',
+    '',
+    `- [Full menu](${siteUrl}/menu/): every item and price`,
+    ...menuPages.map((p) => `- [${p.name}](${siteUrl}${menuPagePath(p)}): ${p.description}`),
+    '',
     '## Machine-readable',
     '',
     `- [Menu JSON](${siteUrl}/menu.json): every category, item and price`,
@@ -40,7 +44,8 @@ export function buildLlmsTxt({ full = false } = {}) {
 
   if (full) {
     lines.push('## FAQ', '');
-    for (const f of faq) lines.push(`### ${f.q}`, '', f.a, '');
+    // Each page's last question is "how to order", which the main FAQ already covers.
+    for (const f of [...faq, ...menuPages.flatMap((p) => p.qa.slice(0, -1))]) lines.push(`### ${f.q}`, '', f.a, '');
   }
 
   return (

@@ -3,6 +3,7 @@ import { Caprasimo, Figtree } from 'next/font/google';
 import Script from 'next/script';
 import { business, siteUrl } from '@/data/business';
 import { siteJsonLd, toJsonLd } from '@/lib/jsonld';
+import { pageMetadata } from '@/lib/metadata';
 import './globals.css';
 
 const heading = Caprasimo({ weight: '400', subsets: ['latin'], display: 'swap', variable: '--font-heading' });
@@ -13,27 +14,14 @@ const body = Figtree({
   variable: '--font-body',
 });
 
-const title = 'Fry It: Burgers, Wraps, Fries & Wings | Takeaway & Delivery in Satellite Town, Gujranwala';
-const ogAlt = 'Fry It: Hot, fast, handed over. Takeaway & delivery in Satellite Town, Gujranwala';
+const title = 'Fry It: Burgers, Wraps & Wings in Satellite Town, Gujranwala';
 const description =
   'Fry It serves zinger & smash burgers, wraps, fries, pasta and wings in Satellite Town, Gujranwala. Takeaway & delivery. Order on call or WhatsApp.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: title, template: '%s | Fry It' },
-  description,
+  ...pageMetadata({ title, description, path: '/' }),
   applicationName: business.name,
-  alternates: { canonical: '/' },
-  openGraph: {
-    type: 'website',
-    locale: 'en_PK',
-    url: '/',
-    siteName: business.name,
-    title,
-    description,
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: ogAlt }],
-  },
-  twitter: { card: 'summary_large_image', title, description, images: ['/og.png'] },
   robots: {
     index: true,
     follow: true,

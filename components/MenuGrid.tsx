@@ -1,5 +1,6 @@
 import { business, telHref } from '@/data/business';
 import { menu, menuUpdated, menuUpdatedLabel } from '@/data/menu';
+import { menuPagePath, menuPages } from '@/data/menuPages';
 import Image from 'next/image';
 import { Download, Expand } from 'lucide-react';
 import printedMenu from '@/assets/images/printed-menu.png';
@@ -26,6 +27,18 @@ export function MenuGrid() {
           </div>
         ))}
       </Reveal>
+      <nav className="mp-more" aria-label="Menu pages">
+        <ul>
+          <li>
+            <a href="/menu/">Full menu and prices</a>
+          </li>
+          {menuPages.map((p) => (
+            <li key={p.slug}>
+              <a href={menuPagePath(p)}>{p.name}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <div className="printed">
         <a className="printed-thumb" href="/menu/fryit-menu.png" target="_blank" rel="noopener">
           <Image
@@ -58,7 +71,7 @@ export function MenuGrid() {
         </div>
       </div>
       <p className="menu-note">
-        Open a category, then tap any item to order it on WhatsApp, or call{' '}
+        Open a category, add what you like to your cart and check out on WhatsApp, or call{' '}
         <a href={telHref(0)} data-lead="call" data-lead-location="menu-note">
           {business.phonesDisplay[0]}
         </a>

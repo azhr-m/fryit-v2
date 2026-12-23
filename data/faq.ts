@@ -1,4 +1,4 @@
-import { business, fullAddress } from './business';
+import { business, fullAddress, openingHoursText } from './business';
 import { menuStats } from './menu';
 
 // TODO(client): confirm every answer before launch, especially delivery areas,
@@ -18,8 +18,8 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: 'What are your hours?',
-    a: business.openingHours
-      ? business.openingHours.map((h) => `${h.days.join(', ')}: ${h.opens}–${h.closes}`).join('. ')
+    a: openingHoursText
+      ? `We're open ${openingHoursText}.`
       : `Call or WhatsApp ${p1} to check today's opening hours.`,
   },
   {

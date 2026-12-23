@@ -6,7 +6,8 @@ import { whatsappUrl } from '@/lib/whatsapp';
 import { Logo } from './Logo';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-export function Header() {
+/** `home={false}` points the logo and section links back to the homepage. */
+export function Header({ home = true }: { home?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -28,12 +29,12 @@ export function Header() {
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-      <a href="#top" className="logo" aria-label="Fry It, back to top">
+      <a href={home ? '#top' : '/'} className="logo" aria-label={home ? 'Fry It, back to top' : 'Fry It, home'}>
         <Logo />
       </a>
       <nav className="site-nav" aria-label="Main">
-        <a href="#menu">Menu</a>
-        <a href="#how">How to order</a>
+        <a href={home ? '#menu' : '/menu/'}>Menu</a>
+        <a href={home ? '#how' : '/#how'}>How to order</a>
         <a href="#visit">Visit</a>
       </nav>
       <div className="header-actions">

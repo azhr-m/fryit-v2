@@ -14,6 +14,7 @@ export const business = {
     city: 'Gujranwala',
     region: 'Punjab',
     regionCode: 'PK-PB',
+    postalCode: '52250',
     country: 'PK',
   },
   phones: ['+923003646405', '+923111146405'],
@@ -21,13 +22,23 @@ export const business = {
   whatsapp: '923003646405',
   currency: 'PKR',
 
+  // Matches the Google Business Profile (checked 2026-12-21). Closing time is after midnight.
+  openingHours: [
+    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '15:30', closes: '02:00' },
+    { days: ['Sunday'], opens: '15:00', closes: '02:00' },
+  ] as null | { days: string[]; opens: string; closes: string }[],
+
   // TODO(client): confirm before launch.
-  openingHours: null as null | { days: string[]; opens: string; closes: string }[],
   deliveryAreas: null as null | string[],
   deliveryFee: null as null | number,
   minimumOrder: null as null | number,
   geo: null as null | { lat: number; lng: number },
-  sameAs: [] as string[], // Google Business Profile, Instagram, Facebook URLs
+  // Social profiles listed on the Google Business Profile.
+  sameAs: [
+    'https://www.instagram.com/fryit.official',
+    'https://www.facebook.com/profile.php?id=61595586380436',
+    'https://www.tiktok.com/@fryit.official',
+  ] as string[],
 };
 
 export const siteUrl = 'https://fryit.pk';
@@ -39,3 +50,18 @@ export const telHref = (i = 0) => `tel:${business.phones[i]}`;
 export const mapsQuery = encodeURIComponent(`${business.name}, ${fullAddress}, Pakistan`);
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
 export const mapEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&z=16&output=embed`;
+
+/** "15:30" → "3:30 pm" */
+const clock = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'am' : 'pm'}`;
+};
+
+/** "Monday to Saturday 3:30 pm to 2 am, Sunday 3 pm to 2 am"; null until hours are set. Days in a group must be consecutive. */
+export const openingHoursText =
+  business.openingHours
+    ?.map(({ days, opens, closes }) => {
+      const label = days.length > 1 ? `${days[0]} to ${days[days.length - 1]}` : days[0];
+      return `${label} ${clock(opens)} to ${clock(closes)}`;
+    })
+    .join(', ') ?? null;

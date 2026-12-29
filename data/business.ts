@@ -45,6 +45,9 @@ export const business = {
 
 export const siteUrl = 'https://fryit.pk';
 
+/** MCP server for AI assistants (public/mcp.php). */
+export const mcpUrl = `${siteUrl}/mcp.php`;
+
 /** Google Tag Manager container. It loads GA4 (G-C94N1682VF); don't also add GA4 to the site or visits count twice. */
 export const gtmId = 'GTM-KQTQJC2F';
 

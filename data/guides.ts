@@ -1,4 +1,4 @@
-import { business, closingTime, fullAddress, openingRows } from './business';
+import { business, closingTime, fullAddress, mcpUrl, openingRows } from './business';
 import { formatPrice, menu, menuUpdated } from './menu';
 import { item, price } from './menuPages';
 
@@ -8,7 +8,17 @@ import { item, price } from './menuPages';
  * Only state facts that are in the data files or general food knowledge. See SEO.md before adding one.
  */
 export type GuideTable = { caption: string; head: string[]; rows: string[][] };
-export type GuideSection = { id: string; h2: string; paras?: string[]; table?: GuideTable; list?: string[] };
+export type GuideSection = {
+  id: string;
+  h2: string;
+  paras?: string[];
+  table?: GuideTable;
+  list?: string[];
+  /** Numbered steps. */
+  steps?: string[];
+  /** Text to copy, such as an address or a command. Shown first. */
+  code?: string;
+};
 export type Guide = {
   slug: string;
   /** Short name for links and breadcrumbs. */
@@ -84,6 +94,12 @@ const groups: { people: number; lines: Line[] }[] = [
   },
 ];
 const perPerson = (g: (typeof groups)[number]) => formatPrice(Math.round(total(g.lines) / g.people));
+
+// --- AI assistants ---
+const aiOrder: Line[] = [
+  [2, 'FryIt Special Zinger'],
+  [1, 'Curly Fries'],
+];
 
 export const guides: Guide[] = [
   {
@@ -290,6 +306,81 @@ export const guides: Guide[] = [
       { q: 'Can Fry It deliver a group order?', a: `Fry It offers takeaway and delivery. ${delivery}` },
     ],
     menuPages: ['burgers', 'wraps', 'wings', 'fries'],
+  },
+  {
+    slug: 'order-with-chatgpt-or-claude',
+    name: 'Order with ChatGPT or Claude',
+    title: 'Order Fry It with ChatGPT or Claude: Free AI Plugin | Fry It',
+    h1: 'Order Fry It with ChatGPT or Claude',
+    description: `Connect the free Fry It plugin to ChatGPT or Claude, ask for food in your own words and get a WhatsApp order with the total worked out.`,
+    intro:
+      'Fry It has a free plugin for AI assistants. Connect it once, then say what you want. Your assistant reads our menu, adds up the total and gives you a WhatsApp link with the order typed out.',
+    photo: 'Monster Fillet',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    sections: [
+      {
+        id: 'address',
+        h2: 'The plugin address',
+        code: mcpUrl,
+        paras: [
+          'This is an MCP server, the standard way to connect AI assistants to other services. Paste the address into any app that supports MCP. It needs no account, password or key.',
+        ],
+      },
+      {
+        id: 'chatgpt',
+        h2: 'Connect ChatGPT',
+        steps: [
+          'Open ChatGPT in a web browser and go to Plugins.',
+          'Press the plus button and choose Add custom MCP server.',
+          'Name it Fry It and paste the plugin address under Connection.',
+          'Choose No authentication, accept the notice and create it.',
+          'Start a new chat, select Fry It and ask for your food.',
+        ],
+        paras: ['Not every ChatGPT plan can add a custom server, and menu names can change. On a work account, an admin may need to add it.'],
+      },
+      {
+        id: 'claude',
+        h2: 'Connect Claude',
+        steps: [
+          "Open Claude's settings and go to Connectors.",
+          'Choose Add custom connector.',
+          'Name it Fry It, paste the plugin address and add it.',
+          'Start a new chat and ask for your food.',
+        ],
+      },
+      {
+        id: 'claude-code',
+        h2: 'Connect Claude Code',
+        code: `claude mcp add --transport http --scope user fry-it ${mcpUrl}`,
+        paras: ['Run this in a terminal, then start a new session.'],
+      },
+      {
+        id: 'what-to-ask',
+        h2: 'What to ask',
+        list: [
+          `“Get me 2 zingers and curly fries from Fry It.” That comes to ${formatPrice(total(aiOrder))} at current menu prices.`,
+          `“What can I get from Fry It for under ${formatPrice(BUDGET)}?”`,
+          '“Is Fry It open at midnight, and does it deliver?”',
+        ],
+      },
+      {
+        id: 'your-order',
+        h2: 'You always send the order yourself',
+        list: [
+          'The plugin can read the menu and shop details and prepare a WhatsApp link. It cannot place an order or take a payment.',
+          'Nothing is ordered until you open the link and press send. We then confirm on WhatsApp.',
+          'The plugin does not save your order or address. Your AI app has its own privacy settings.',
+          'Check the items and total before you send, because AI assistants can make mistakes.',
+        ],
+      },
+    ],
+    qa: [
+      { q: 'Is the Fry It plugin free?', a: 'Yes. The plugin is free and needs no account with us. You only pay for your food.' },
+      { q: 'Can ChatGPT or Claude order the food for me?', a: 'It prepares the order, and you send it. Open the WhatsApp link, check it and press send.' },
+      { q: 'Does Fry It deliver?', a: `Fry It offers takeaway and delivery. ${delivery}` },
+    ],
+    menuPages: ['burgers', 'fries'],
   },
 ];
 

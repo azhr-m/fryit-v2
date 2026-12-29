@@ -2063,6 +2063,362 @@ html:not(.js) .card-open::after {
 }
 
 /* ============================================================
+   Order with AI (short pitch + example chat)
+   ============================================================ */
+.ai {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(80px, 10vw, 136px) var(--gutter);
+  overflow: hidden;
+}
+
+.ai-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-items: center;
+  gap: clamp(48px, 6vw, 88px);
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.ai-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.ai-title {
+  font-size: clamp(56px, 7.4vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+.ai-title em {
+  display: block;
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--accent-400);
+}
+
+.ai-lead {
+  max-width: 42ch;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.ai-btn {
+  margin-top: 6px;
+}
+
+.ai-btn svg {
+  transition: transform 300ms var(--ease);
+}
+
+.ai-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.ai-demo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Warm light behind the chat, like the hero photos. */
+.ai-demo::before {
+  content: '';
+  position: absolute;
+  inset: -28%;
+  background: radial-gradient(closest-side, rgb(198 113 57 / 0.5), transparent);
+  pointer-events: none;
+}
+
+.ai-chat {
+  position: relative;
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: 32px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.ai-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ai-ask {
+  align-self: flex-end;
+  max-width: 86%;
+  padding: 13px 20px;
+  border-radius: 22px 22px 6px 22px;
+  background: var(--accent-fill);
+  color: var(--paper);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.ai-answer {
+  position: relative;
+}
+
+.ai-reply {
+  padding: 8px 20px 18px;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--paper);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.ai-line {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.ai-line img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.ai-name {
+  font-weight: 600;
+}
+
+.ai-price {
+  white-space: nowrap;
+}
+
+.ai-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+  padding: 12px 0 14px;
+  border-top: 2px solid var(--ink);
+  font-weight: 800;
+}
+
+.ai-total span:last-child {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.ai-ready {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-700);
+  font-weight: 700;
+}
+
+.ai-typing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 22px 22px 22px 6px;
+  background: var(--paper);
+  opacity: 0;
+}
+
+.ai-typing i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ai-picks {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ai-picks button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid rgb(255 255 255 / 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.ai-picks button:hover {
+  border-color: var(--paper);
+}
+
+.ai-picks button[aria-pressed='true'] {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* No JS: the examples can't switch. */
+html:not(.js) .ai-picks {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .ai-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-demo {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-chat {
+    padding: 14px;
+    border-radius: 26px;
+  }
+
+  .ai-reply {
+    padding-inline: 14px;
+    font-size: 16px;
+  }
+
+  .ai-line {
+    gap: 10px;
+  }
+}
+
+/* Plays once: copy and panel rise, the question types out, dots, then the order builds up. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .ai-text:not(.is-in) > *,
+  .js .ai-demo:not(.is-in) :is(.ai-chat, .ai-picks, .ai-ask, .ai-reply) {
+    opacity: 0;
+  }
+
+  .ai-text.is-in > *,
+  .ai-demo.is-in :is(.ai-chat, .ai-picks) {
+    animation: ai-rise 700ms var(--ease) backwards;
+  }
+
+  .ai-text.is-in > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .ai-text.is-in > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .ai-text.is-in > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  .ai-demo.is-in .ai-ask {
+    animation: ai-pop 400ms var(--ease) 350ms backwards;
+    transform-origin: 100% 100%;
+  }
+
+  .ai-demo.is-in .ai-ask span {
+    animation: ai-fade 120ms linear calc(500ms + var(--i) * 75ms) backwards;
+  }
+
+  .ai-demo.is-in .ai-typing {
+    animation: ai-typing 900ms linear 1250ms;
+  }
+
+  .ai-demo.is-in .ai-typing i {
+    animation: ai-dot 450ms ease-in-out 1250ms 2 alternate;
+  }
+
+  .ai-demo.is-in .ai-typing i:nth-child(2) {
+    animation-delay: 1370ms;
+  }
+
+  .ai-demo.is-in .ai-typing i:nth-child(3) {
+    animation-delay: 1490ms;
+  }
+
+  .ai-demo.is-in .ai-reply {
+    animation: ai-pop 450ms var(--ease) 2100ms backwards;
+    transform-origin: 0 0;
+  }
+
+  .ai-demo.is-in :is(.ai-line, .ai-total, .ai-ready) {
+    animation: ai-rise 450ms var(--ease) 2300ms backwards;
+  }
+
+  .ai-demo.is-in .ai-line:nth-child(2) {
+    animation-delay: 2500ms;
+  }
+
+  .ai-demo.is-in .ai-total {
+    animation-delay: 2750ms;
+  }
+
+  .ai-demo.is-in .ai-ready {
+    animation-delay: 3100ms;
+  }
+
+  @keyframes ai-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  @keyframes ai-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+
+  @keyframes ai-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ai-typing {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    12%,
+    90% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ai-dot {
+    to {
+      transform: translateY(-6px);
+    }
+  }
+}
+
+/* ============================================================
    FAQ
    ============================================================ */
 .faq {
@@ -2212,6 +2568,7 @@ html:not(.js) .card-open::after {
 }
 
 .guide p,
+.guide-steps li,
 .guide-bullets li {
   font-size: 18px;
   line-height: 1.65;
@@ -2239,6 +2596,29 @@ html:not(.js) .card-open::after {
   margin-top: 8px;
   font-size: 15px;
   color: var(--neutral-800);
+}
+
+.guide-code {
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--cream);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.guide-steps {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.guide-steps li::marker {
+  font-weight: 700;
+  color: var(--accent-700);
 }
 
 .guide-bullets {

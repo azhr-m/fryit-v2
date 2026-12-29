@@ -24,6 +24,7 @@ export function Footer({ home = true }: { home?: boolean }) {
               </a>
             ))}
             <a href="/guides/">Guides</a>
+            <a href="/guides/order-with-chatgpt-or-claude/">Order with AI</a>
           </nav>
         </div>
 

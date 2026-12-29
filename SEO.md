@@ -22,6 +22,7 @@ Give each search one page. Two pages on the same search compete with each other.
 | burger under 500, cheap fast food gujranwala | `/guides/fast-food-under-500-gujranwala/` |
 | zinger vs smash burger | `/guides/zinger-vs-smash-burger/` |
 | party food, group order gujranwala | `/guides/group-food-order-gujranwala/` |
+| order food with chatgpt / claude (plugin set-up) | `/guides/order-with-chatgpt-or-claude/` |
 
 ## Content calendar
 

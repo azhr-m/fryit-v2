@@ -8,6 +8,7 @@ import { LeadTracker } from '@/components/LeadTracker';
 import { MenuGrid } from '@/components/MenuGrid';
 import { MobileOrderBar } from '@/components/MobileOrderBar';
 import { OrderBand } from '@/components/OrderBand';
+import { OrderWithAi } from '@/components/OrderWithAi';
 import { Stats } from '@/components/Stats';
 import { pageJsonLd, toJsonLd } from '@/lib/jsonld';
 
@@ -26,6 +27,7 @@ export default function Home() {
         <MenuGrid />
         <HowToOrder />
         <OrderBand />
+        <OrderWithAi />
         <Faq />
       </main>
       <Footer />

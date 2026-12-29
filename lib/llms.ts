@@ -1,4 +1,4 @@
-import { business, directionsUrl, fullAddress, siteUrl, openingHoursText } from '@/data/business';
+import { business, directionsUrl, fullAddress, mcpUrl, siteUrl, openingHoursText } from '@/data/business';
 import { faq } from '@/data/faq';
 import { formatPrice, menu, menuStats, menuUpdated } from '@/data/menu';
 import { guidePath, guides } from '@/data/guides';
@@ -45,6 +45,7 @@ export function buildLlmsTxt({ full = false } = {}) {
     '## Machine-readable',
     '',
     `- [Menu JSON](${siteUrl}/menu.json): every category, item and price`,
+    `- [MCP server](${mcpUrl}): lets AI assistants read the menu and prepare a WhatsApp order link (Streamable HTTP, no login)`,
     full ? '' : `- [Full version with FAQ](${siteUrl}/llms-full.txt)`,
   ];
 

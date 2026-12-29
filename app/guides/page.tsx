@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 
 const title = 'Food Guides for Gujranwala | Fry It';
 const description =
-  'Short guides from Fry It in Satellite Town, Gujranwala: late-night food, eating for under Rs 500, choosing a burger and ordering for a group.';
+  'Short guides from Fry It in Satellite Town, Gujranwala: late-night food, eating for under Rs 500, choosing a burger, group orders and ordering with AI.';
 
 export const metadata = pageMetadata({ title, description, path: '/guides/' });
 

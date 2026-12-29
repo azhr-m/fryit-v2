@@ -88,6 +88,18 @@ export default async function GuidePage(props: Props) {
                   </table>
                 </div>
               )}
+              {s.code && (
+                <pre className="guide-code">
+                  <code>{s.code}</code>
+                </pre>
+              )}
+              {s.steps && (
+                <ol className="guide-steps">
+                  {s.steps.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ol>
+              )}
               {s.list && (
                 <ul className="guide-bullets">
                   {s.list.map((l) => (

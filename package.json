@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "zip": "node scripts/zip-out.mjs",
     "seo:check": "node scripts/check-seo.mjs",
+    "mcp:test": "node scripts/test-mcp.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "package": "npm run build && npm run seo:check && npm run zip"
   },

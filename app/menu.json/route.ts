@@ -1,8 +1,9 @@
-import { business, fullAddress, siteUrl } from '@/data/business';
+import { business, fullAddress, openingHoursText, siteUrl } from '@/data/business';
 import { menu, menuUpdated } from '@/data/menu';
 import { menuPagePath, pageForCategory } from '@/data/menuPages';
 import { whatsappUrl } from '@/lib/whatsapp';
 
+// Also read by the MCP server (public/mcp.php), so keep these field names in step with it.
 export const dynamic = 'force-static';
 
 export function GET() {
@@ -13,6 +14,9 @@ export function GET() {
     phones: business.phones,
     whatsapp: whatsappUrl(),
     service: business.service,
+    openingHours: openingHoursText,
+    deliveryAreas: business.deliveryAreas,
+    paymentMethods: business.paymentMethods,
     currency: business.currency,
     updated: menuUpdated,
     categories: menu.map((c) => ({

@@ -20,6 +20,8 @@ npm run preview   # serve out/ at http://localhost:3123 to check the static buil
 
 4. Run `npm run indexnow` to tell Bing and other IndexNow search engines about the new pages.
 
+5. Run `npm run mcp:test -- https://fryit.pk/mcp.php` to check the MCP server. It needs PHP 7.2 or later on the host and reads its prices from `/menu.json`.
+
 For later updates, run `npm run package` again and re-upload the zip. Delete the old `_next/` folder first so stale files don't pile up.
 
 **How images work:** next/image can't optimise at request time on a static host. Instead, `scripts/optimize-images.mjs` runs before `dev`/`build` and writes WebP files at 384/640/828/1200/1920px to `public/img/`, and `lib/imageLoader.ts` points `<Image>` at them. To change a photo, replace the file in `assets/images/` under the same name and rebuild.

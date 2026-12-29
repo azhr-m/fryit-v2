@@ -78,6 +78,8 @@ ErrorDocument 404 /404.html
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 
+  # Browsers use HTTPS only for a year after a visit, so SSL must stay valid. Subdomains are not included.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"

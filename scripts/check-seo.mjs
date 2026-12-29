@@ -29,6 +29,7 @@ for (const [url, html] of pages) {
 
   const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   if (canonical?.replace(/\/$/, '') !== (SITE + url).replace(/\/$/, '')) fail(`canonical is ${canonical}`);
+  if (!html.includes('http-equiv="Content-Security-Policy"')) fail('has no Content Security Policy');
   if (/<meta name="robots" content="[^"]*noindex/.test(html)) fail('is noindex');
   if (!sitemap.includes(url)) fail('is missing from sitemap.xml');
 

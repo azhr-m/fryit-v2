@@ -39,6 +39,7 @@ For later updates, run `npm run package` again and re-upload the zip. Delete the
 | JSON-LD (Restaurant, Organization, WebSite, Menu, FAQPage, BreadcrumbList) | `lib/jsonld.ts` |
 | `llms.txt` / `llms-full.txt` / `menu.json` | `lib/llms.ts`, `app/*/route.ts` |
 | OG image, apple icon, 192/512 PNG icons (rendered to files at build) | `app/og.png/`, `app/apple-icon.png/`, `app/icon-*.png/` |
+| Content Security Policy: allowed script hosts (added to each page after the build) | `scripts/add-csp.mjs` |
 | Apache config (MIME types, caching, compression, 404, HTTPS) | `public/.htaccess` |
 
 Everything (page, JSON-LD, llms.txt, menu.json, stats) is generated from the `data/` files, so a price change happens in one place.

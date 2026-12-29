@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Caprasimo, Figtree } from 'next/font/google';
-import Script from 'next/script';
 import { business, closingTime, gtmId, siteUrl } from '@/data/business';
 import { siteJsonLd, toJsonLd } from '@/lib/jsonld';
 import { pageMetadata } from '@/lib/metadata';
@@ -64,11 +63,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        {/* Production only, so `npm run dev` never counts as a visit. */}
+        {/* Production only, so `npm run dev` never counts as a visit. A plain script, so add-csp.mjs can hash it. */}
         {process.env.NODE_ENV === 'production' && (
-          <Script id="gtm" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtmId}';document.head.appendChild(s);`}
-          </Script>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtmId}';document.head.appendChild(s);`,
+            }}
+          />
         )}
       </body>
     </html>

@@ -8,6 +8,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/optimize-images.mjs",
     "build": "next build",
+    "postbuild": "node scripts/add-csp.mjs",
     "preview": "npx --yes serve@14 out -l 3123",
     "typecheck": "tsc --noEmit",
     "zip": "node scripts/zip-out.mjs",

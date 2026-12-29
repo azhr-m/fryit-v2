@@ -28,8 +28,10 @@ export const business = {
     { days: ['Sunday'], opens: '15:00', closes: '02:00' },
   ] as null | { days: string[]; opens: string; closes: string }[],
 
+  paymentMethods: ['Cash', 'Bank transfer'],
+  // Reads as "We deliver to …".
+  deliveryAreas: ['main Gujranwala city'] as null | string[],
   // TODO(client): confirm before launch.
-  deliveryAreas: null as null | string[],
   deliveryFee: null as null | number,
   minimumOrder: null as null | number,
   geo: null as null | { lat: number; lng: number },
@@ -43,12 +45,16 @@ export const business = {
 
 export const siteUrl = 'https://fryit.pk';
 
+/** Google Tag Manager container. It loads GA4 (G-C94N1682VF); don't also add GA4 to the site or visits count twice. */
+export const gtmId = 'GTM-KQTQJC2F';
+
 export const fullAddress = `${business.address.street}, ${business.address.area}, ${business.address.city}`;
 
 export const telHref = (i = 0) => `tel:${business.phones[i]}`;
 
 export const mapsQuery = encodeURIComponent(`${business.name}, ${fullAddress}, Pakistan`);
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
+export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 export const mapEmbedUrl = `https://www.google.com/maps?q=${mapsQuery}&z=16&output=embed`;
 
 /** "15:30" → "3:30 pm" */
@@ -65,3 +71,17 @@ export const openingHoursText =
       return `${label} ${clock(opens)} to ${clock(closes)}`;
     })
     .join(', ') ?? null;
+
+/** [days, opens, closes] rows for an hours table. */
+export const openingRows = (business.openingHours ?? []).map(({ days, opens, closes }) => [
+  days.length > 1 ? `${days[0]} to ${days[days.length - 1]}` : days[0],
+  clock(opens),
+  clock(closes),
+]);
+
+/** The closing time shared by every day, e.g. "2 am". Copy says "every night", so mixed closing times fail the build. */
+export const closingTime = (() => {
+  const times = new Set(openingRows.map((r) => r[2]));
+  if (times.size !== 1) throw new Error('business: closing time differs by day, so reword the "every night" copy');
+  return [...times][0];
+})();

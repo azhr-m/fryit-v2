@@ -1,7 +1,8 @@
-import { business, fullAddress, siteUrl } from '@/data/business';
+import { business, fullAddress, mapUrl, siteUrl } from '@/data/business';
 import { faq } from '@/data/faq';
 import { menu, menuUpdated, priceRange, type MenuCategory } from '@/data/menu';
-import { menuPagePath, type MenuPage } from '@/data/menuPages';
+import { guideModified, guidePath, guides, type Guide } from '@/data/guides';
+import { item, menuPagePath, type MenuPage } from '@/data/menuPages';
 import { whatsappUrl } from './whatsapp';
 
 const id = (frag: string) => `${siteUrl}/#${frag}`;
@@ -27,12 +28,13 @@ export function siteJsonLd() {
     image: `${siteUrl}/og.png`,
     telephone: business.phones,
     address: postalAddress,
+    hasMap: mapUrl,
     servesCuisine: [...business.cuisines, 'Fast food'],
     priceRange,
     currenciesAccepted: business.currency,
-    paymentAccepted: 'Cash',
+    paymentAccepted: business.paymentMethods.join(', '),
     hasMenu: { '@type': 'Menu', '@id': id('menu'), url: `${siteUrl}/menu/` },
-    areaServed: business.deliveryAreas ?? { '@type': 'City', name: business.address.city },
+    areaServed: { '@type': 'City', name: business.address.city },
     potentialAction: {
       '@type': 'OrderAction',
       deliveryMethod: ['https://schema.org/OnSitePickup', 'http://purl.org/goodrelations/v1#DeliveryModeOwnFleet'],
@@ -80,7 +82,7 @@ export function siteJsonLd() {
 }
 
 /** Absolute URL of a photo's 640px WebP (same naming as lib/imageLoader.ts). */
-const photoUrl = (src: string) => `${siteUrl}/img/${src.split('/').pop()!.split('.')[0]}-640.webp`;
+export const photoUrl = (src: string) => `${siteUrl}/img/${src.split('/').pop()!.split('.')[0]}-640.webp`;
 
 const menuSection = (c: MenuCategory) => ({
   '@type': 'MenuSection',
@@ -105,10 +107,10 @@ const fullMenu = () => ({
   hasMenuSection: menu.map(menuSection),
 });
 
-type SubPage = { title: string; description: string; trail: { name: string; path: string }[]; mainEntity: unknown };
+type SubPage = { title: string; description: string; trail: { name: string; path: string }[]; mainEntity: unknown; modified?: string };
 
 /** WebPage + breadcrumbs for a page below the homepage. `trail` runs from the first level down to the page itself. */
-const subPage = ({ title, description, trail, mainEntity }: SubPage) => {
+const subPage = ({ title, description, trail, mainEntity, modified = menuUpdated }: SubPage) => {
   const url = `${siteUrl}${trail[trail.length - 1].path}`;
   return [
     {
@@ -118,7 +120,7 @@ const subPage = ({ title, description, trail, mainEntity }: SubPage) => {
       name: title,
       description,
       inLanguage: 'en',
-      dateModified: menuUpdated,
+      dateModified: modified,
       isPartOf: { '@id': id('website') },
       about: { '@id': id('restaurant') },
       breadcrumb: { '@id': `${url}#breadcrumb` },
@@ -156,6 +158,57 @@ export const menuPageJsonLd = (page: MenuPage) => ({
     ...page.categories.map(menuSection),
   ],
 });
+
+const guidesCrumb = { name: 'Guides', path: '/guides/' };
+
+export const guidesJsonLd = ({ title, description }: { title: string; description: string }) => ({
+  '@context': 'https://schema.org',
+  '@graph': subPage({
+    title,
+    description,
+    trail: [guidesCrumb],
+    modified: guides.map(guideModified).sort().at(-1),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: guides.map((g, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: g.h1,
+        url: `${siteUrl}${guidePath(g)}`,
+      })),
+    },
+  }),
+});
+
+export const guideJsonLd = (guide: Guide) => {
+  const url = `${siteUrl}${guidePath(guide)}`;
+  const { image } = item(guide.photo);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...subPage({
+        title: guide.title,
+        description: guide.description,
+        trail: [guidesCrumb, { name: guide.name, path: guidePath(guide) }],
+        modified: guideModified(guide),
+        mainEntity: { '@id': `${url}#article` },
+      }),
+      {
+        '@type': 'Article',
+        '@id': `${url}#article`,
+        headline: guide.h1,
+        description: guide.description,
+        inLanguage: 'en',
+        datePublished: guide.published,
+        dateModified: guideModified(guide),
+        ...(image && { image: photoUrl(image.src) }),
+        author: { '@type': 'Organization', '@id': id('organization'), name: business.name, url: siteUrl },
+        publisher: { '@id': id('organization') },
+        mainEntityOfPage: { '@id': `${url}#webpage` },
+      },
+    ],
+  };
+};
 
 export function pageJsonLd() {
   return {

@@ -10,7 +10,7 @@ declare global {
 
 /**
  * One delegated listener: any click on `a[data-lead]` (call, WhatsApp,
- * directions) is reported to GA4 as a `generate_lead` conversion (when NEXT_PUBLIC_GA_ID is set).
+ * directions) is reported to GA4 as a `generate_lead` event, through Tag Manager.
  * Keeps every order link a plain server-rendered <a>.
  */
 export function LeadTracker() {

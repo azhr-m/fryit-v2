@@ -105,7 +105,13 @@ export function Cart() {
             </div>
             <a
               className="cart-checkout"
-              href={checkoutUrl(cart, note)}
+              // GA4 records outbound link URLs, so the note (often a home address) is only added on click.
+              href={checkoutUrl(cart, '')}
+              onClick={(e) => {
+                if (!note.trim()) return;
+                e.preventDefault();
+                window.open(checkoutUrl(cart, note), '_blank', 'noopener');
+              }}
               target="_blank"
               rel="noopener"
               data-lead="whatsapp"

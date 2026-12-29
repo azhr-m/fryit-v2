@@ -23,7 +23,7 @@ export function DishList({ category, eagerFirst = false }: Props) {
               {item.image ? (
                 <Image
                   src={item.image}
-                  alt=""
+                  alt={item.name}
                   fill
                   sizes="88px"
                   quality={70}

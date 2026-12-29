@@ -13,7 +13,7 @@ export const faq: { q: string; a: string }[] = [
   {
     q: 'Which areas do you deliver to?',
     a: business.deliveryAreas
-      ? `We deliver to ${business.deliveryAreas.join(', ')}.`
+      ? `We deliver to ${business.deliveryAreas.join(', ')}. Send your address on WhatsApp (${p1}) and we'll confirm.`
       : `We deliver around ${business.address.area}, ${business.address.city}. Call or WhatsApp ${p1} to check your area.`,
   },
   {
@@ -31,6 +31,10 @@ export const faq: { q: string; a: string }[] = [
     a: business.minimumOrder
       ? `The minimum order for delivery is Rs ${business.minimumOrder}.`
       : `Ask when you order and we'll confirm. Items start from Rs ${menuStats.minPrice}.`,
+  },
+  {
+    q: 'How can I pay?',
+    a: `We accept ${business.paymentMethods.join(' and ').toLowerCase()}.`,
   },
   {
     q: 'Where are you located?',

@@ -26,12 +26,12 @@ const cat = (slug: string) => {
   if (!found) throw new Error(`menuPages: category "${slug}" missing`);
   return found;
 };
-const item = (name: string): MenuItem => {
+export const item = (name: string): MenuItem => {
   const found = menu.flatMap((c) => c.items).find((i) => i.name === name);
   if (!found) throw new Error(`menuPages: menu item "${name}" missing`);
   return found;
 };
-const price = (name: string) => formatPrice(item(name).price);
+export const price = (name: string) => formatPrice(item(name).price);
 
 const range = (categories: MenuCategory[]) => {
   const prices = categories.flatMap((c) => c.items.map((i) => i.price));

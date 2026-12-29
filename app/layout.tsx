@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Caprasimo, Figtree } from 'next/font/google';
 import Script from 'next/script';
-import { business, siteUrl } from '@/data/business';
+import { business, closingTime, gtmId, siteUrl } from '@/data/business';
 import { siteJsonLd, toJsonLd } from '@/lib/jsonld';
 import { pageMetadata } from '@/lib/metadata';
 import './globals.css';
@@ -16,7 +16,7 @@ const body = Figtree({
 
 const title = 'Fry It: Burgers, Wraps & Wings in Satellite Town, Gujranwala';
 const description =
-  'Fry It serves zinger & smash burgers, wraps, fries, pasta and wings in Satellite Town, Gujranwala. Takeaway & delivery. Order on call or WhatsApp.';
+  `Zinger & smash burgers, wraps, fries, pasta and wings in Satellite Town, Gujranwala. Takeaway & delivery, open until ${closingTime}. Order on WhatsApp.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -54,8 +54,6 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
@@ -66,13 +64,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        {gaId && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" />
-            <Script id="ga4" strategy="lazyOnload">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${gaId}');`}
-            </Script>
-          </>
+        {/* Production only, so `npm run dev` never counts as a visit. */}
+        {process.env.NODE_ENV === 'production' && (
+          <Script id="gtm" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtmId}';document.head.appendChild(s);`}
+          </Script>
         )}
       </body>
     </html>

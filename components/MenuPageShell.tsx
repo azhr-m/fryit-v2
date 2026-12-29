@@ -1,11 +1,13 @@
 import { Phone } from 'lucide-react';
 import { business, telHref } from '@/data/business';
 import { menuUpdated, menuUpdatedLabel, type MenuCategory } from '@/data/menu';
+import { guides, guidesForMenuPage } from '@/data/guides';
 import { menuPagePath, menuPages } from '@/data/menuPages';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { Cart } from './Cart';
 import { DishList } from './DishList';
 import { Footer } from './Footer';
+import { GuideLinks } from './GuideLinks';
 import { Header } from './Header';
 import { LeadTracker } from './LeadTracker';
 import { MobileOrderBar } from './MobileOrderBar';
@@ -104,6 +106,7 @@ export function MenuPageShell({ h1, intro, categories, current, children }: Prop
                 ))}
             </ul>
           </nav>
+          <GuideLinks title="Guides" guides={current ? guidesForMenuPage(current.slug) : guides} />
         </div>
       </main>
       <Footer home={false} />

@@ -1,6 +1,7 @@
 import { business, directionsUrl, fullAddress, siteUrl, openingHoursText } from '@/data/business';
 import { faq } from '@/data/faq';
 import { formatPrice, menu, menuStats, menuUpdated } from '@/data/menu';
+import { guidePath, guides } from '@/data/guides';
 import { menuPagePath, menuPages } from '@/data/menuPages';
 import { whatsappUrl } from './whatsapp';
 
@@ -25,6 +26,7 @@ export function buildLlmsTxt({ full = false } = {}) {
     `- Service: ${business.service}`,
     `- Opening hours: ${hours}`,
     `- Delivery areas: ${areas}`,
+    `- Payment: ${business.paymentMethods.join(', ')}`,
     `- Directions: ${directionsUrl}`,
     `- Website: ${siteUrl}/`,
     '',
@@ -36,6 +38,10 @@ export function buildLlmsTxt({ full = false } = {}) {
     `- [Full menu](${siteUrl}/menu/): every item and price`,
     ...menuPages.map((p) => `- [${p.name}](${siteUrl}${menuPagePath(p)}): ${p.description}`),
     '',
+    '## Guides',
+    '',
+    ...guides.map((g) => `- [${g.h1}](${siteUrl}${guidePath(g)}): ${g.description}`),
+    '',
     '## Machine-readable',
     '',
     `- [Menu JSON](${siteUrl}/menu.json): every category, item and price`,
@@ -45,7 +51,7 @@ export function buildLlmsTxt({ full = false } = {}) {
   if (full) {
     lines.push('## FAQ', '');
     // Each page's last question is "how to order", which the main FAQ already covers.
-    for (const f of [...faq, ...menuPages.flatMap((p) => p.qa.slice(0, -1))]) lines.push(`### ${f.q}`, '', f.a, '');
+    for (const f of [...faq, ...menuPages.flatMap((p) => p.qa.slice(0, -1)), ...guides.flatMap((g) => g.qa)]) lines.push(`### ${f.q}`, '', f.a, '');
   }
 
   return (

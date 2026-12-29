@@ -2198,6 +2198,110 @@ html:not(.js) .card-open::after {
 }
 
 /* ============================================================
+   Guides (/guides/ and /guides/<slug>/)
+   ============================================================ */
+.guide-h1 {
+  max-width: 18ch;
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  max-width: 760px;
+}
+
+.guide p,
+.guide-bullets li {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--neutral-800);
+}
+
+.guide section > * + p {
+  margin-top: 14px;
+}
+
+.guide-photo {
+  margin: 0;
+  max-width: 420px;
+}
+
+.guide-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.guide-photo figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--neutral-800);
+}
+
+.guide-bullets {
+  display: grid;
+  gap: 10px;
+}
+
+.guide-bullets li {
+  padding-left: 22px;
+  position: relative;
+}
+
+.guide-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.guide-table {
+  overflow-x: auto;
+}
+
+.guide-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 12px 16px 12px 0;
+  border-bottom: 2px solid var(--neutral-200);
+  vertical-align: top;
+}
+
+.guide-table thead th {
+  border-color: var(--ink);
+}
+
+.guide-list {
+  display: grid;
+  gap: 36px;
+  max-width: 760px;
+}
+
+.guide-list a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.guide-list a:hover {
+  color: var(--accent-700);
+}
+
+/* ============================================================
    7. Footer
    ============================================================ */
 .footer {
@@ -2413,8 +2517,18 @@ a.footer-big:hover,
 }
 
 .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
   font-size: 14px;
   color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-bottom img {
+  display: block;
+  width: auto;
+  height: 22px;
 }
 
 /* ============================================================

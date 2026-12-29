@@ -1,8 +1,10 @@
 import { MapPin, Navigation, Phone } from 'lucide-react';
-import { business, directionsUrl, fullAddress, telHref } from '@/data/business';
+import { business, directionsUrl, fullAddress, siteUrl, telHref } from '@/data/business';
 import { menuPagePath, menuPages } from '@/data/menuPages';
 import { Logo } from './Logo';
 import { MapEmbed } from './MapEmbed';
+
+const domain = new URL(siteUrl).host;
 
 /** `home={false}` points the logo back to the homepage. */
 export function Footer({ home = true }: { home?: boolean }) {
@@ -21,6 +23,7 @@ export function Footer({ home = true }: { home?: boolean }) {
                 {p.name}
               </a>
             ))}
+            <a href="/guides/">Guides</a>
           </nav>
         </div>
 
@@ -65,7 +68,19 @@ export function Footer({ home = true }: { home?: boolean }) {
 
       <MapEmbed title={`Map: ${business.name}, ${fullAddress}`} />
 
-      <div className="footer-bottom">© 2026 Fry It · Takeaway &amp; Delivery</div>
+      <div className="footer-bottom">
+        <span>© 2026 Fry It · Takeaway &amp; Delivery</span>
+        <a href={`https://scorebadge.com/site/${domain}`} target="_blank" rel="noopener">
+          {/* Remote SVG that updates after each scorebadge scan, so it skips next/image. */}
+          <img
+            src={`https://scorebadge.com/badge/${domain}.svg?theme=dark`}
+            alt={`${domain} website score on scorebadge`}
+            width={180}
+            height={22}
+            loading="lazy"
+          />
+        </a>
+      </div>
     </footer>
   );
 }

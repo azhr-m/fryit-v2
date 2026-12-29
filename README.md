@@ -14,9 +14,11 @@ npm run preview   # serve out/ at http://localhost:3123 to check the static buil
 
 ## Deploy to cPanel
 
-1. `npm run package`: builds `out/` and zips its contents (including `.htaccess`) into `fryit-public_html.zip`.
+1. `npm run package`: builds `out/`, audits it for SEO mistakes and zips its contents (including `.htaccess`) into `fryit-public_html.zip`.
 2. In cPanel File Manager, open `public_html/`, upload the zip, then right-click it and choose Extract. Delete the zip afterwards.
-3. Check `/`, `/menu/`, `/menu/burgers/`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/menu.json` and `/og.png`.
+3. Check `/`, `/menu/`, `/menu/burgers/`, `/guides/`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/menu.json` and `/og.png`.
+
+4. Run `npm run indexnow` to tell Bing and other IndexNow search engines about the new pages.
 
 For later updates, run `npm run package` again and re-upload the zip. Delete the old `_next/` folder first so stale files don't pile up.
 
@@ -30,6 +32,8 @@ For later updates, run `npm run package` again and re-upload the zip. Delete the
 | Menu + prices + photos (bump `menuUpdated` when prices change) | `data/menu.ts` |
 | Menu pages: `/menu/` and `/menu/<slug>/` titles, intros and Q&A (prices are looked up from `data/menu.ts`) | `data/menuPages.ts`, `app/menu/` |
 | Per-page title, description, canonical and share tags | `lib/metadata.ts` |
+| Guides under `/guides/`: search topics, tables and Q&A (prices and hours are looked up) | `data/guides.ts`, `app/guides/` |
+| SEO plan, target searches and content calendar | [SEO.md](SEO.md) |
 | FAQ copy (visible section + `FAQPage` JSON-LD) | `data/faq.ts` |
 | Design tokens + all styles | `app/globals.css` |
 | JSON-LD (Restaurant, Organization, WebSite, Menu, FAQPage, BreadcrumbList) | `lib/jsonld.ts` |
@@ -43,16 +47,17 @@ Everything (page, JSON-LD, llms.txt, menu.json, stats) is generated from the `da
 
 The domain (`https://fryit.pk`) is set in `data/business.ts` as `siteUrl` and drives canonical, sitemap, robots, OG and JSON-LD URLs. `.htaccess` redirects http and www to it.
 
-No env file is needed. Optional:
+No env file is needed.
 
-- `NEXT_PUBLIC_GA_ID`: optional GA4 id. Order-link clicks (call, WhatsApp, directions) are sent as `generate_lead`.
+Analytics: `gtmId` in `data/business.ts` loads Google Tag Manager, which loads GA4. Production builds only. Order-link clicks (call, WhatsApp, directions) are sent as `generate_lead`. Never put customer details in a link's `href`: GA4 records outbound link URLs.
 
 ## Before launch: get these from the client
 
 Fields are `null` in `data/business.ts` until they're confirmed. The site, FAQ and structured data adapt once they're filled in.
 
 - [x] Opening hours → `openingHours`
-- [ ] Delivery areas, fee and minimum order → `deliveryAreas`, `deliveryFee`, `minimumOrder`
+- [x] Delivery area and payment methods → `deliveryAreas`, `paymentMethods`
+- [ ] Delivery fee and minimum order → `deliveryFee`, `minimumOrder`
 - [ ] Geo-coordinates → `geo` (adds `geo.position`/`ICBM` meta + JSON-LD `geo`)
 - [x] Instagram, Facebook and TikTok URLs → `sameAs`
 - [ ] FAQ answers in `data/faq.ts`

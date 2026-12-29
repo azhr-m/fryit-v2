@@ -1,4 +1,6 @@
+import { guides } from '@/data/guides';
 import { faq } from '@/data/faq';
+import { GuideLinks } from './GuideLinks';
 
 /** Always-visible Q&A (matches the FAQPage JSON-LD; answer engines quote these). */
 export function Faq() {
@@ -18,6 +20,7 @@ export function Faq() {
           </div>
         ))}
       </div>
+      <GuideLinks title="Food guides" guides={guides} />
     </section>
   );
 }
